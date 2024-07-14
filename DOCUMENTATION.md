@@ -13,6 +13,7 @@
    - [Classe Usuario](#classe-usuario)
    - [Classe Historico](#classe-historico)
 4. [Arquitetura do Sistema](#arquitetura-do-sistema)
+5. [Arquivos CSV](#arquivos-csv)
 
 
 ## Introdução
@@ -185,3 +186,64 @@ O sistema de controle de estoque é composto por várias camadas e classes que i
 * **Camada de Relatórios**: Gera relatórios com base nos dados do estoque.
 
   - `RelatorioBaixaQuantidade`, `RelatorioVencidos`, etc.: Classes que geram diferentes tipos de relatórios.
+
+## Arquivos CSV
+Os arquivos CSV (Comma-Separated Values) são utilizados no sistema de controle de estoque para persistir dados de produtos, usuários e movimentações. Eles permitem que os dados sejam armazenados e recuperados facilmente entre sessões de uso do sistema. Cada tipo de dado (produtos, usuários e movimentações) tem um formato específico para seu respectivo arquivo CSV.
+
+### Arquivo de Produtos
+ 
+ O arquivo de produtos armazena informações sobre todos os produtos no estoque, incluindo produtos perecíveis e não perecíveis. Cada linha no arquivo representa um produto.
+
+ **Formato dos Atributos**
+* `Tipo` (string): Indica se o produto é Perecivel ou NaoPerecivel.
+* `Nome` (string): Nome do produto.
+* `SKU` (string): Código SKU do produto.
+* `Descricao` (string): Descrição do produto.
+* `Preco de Custo` (double): Preço de custo do produto.
+* `Preco de Venda` (double): Preço de venda do produto.
+* `Quantidade` (int): Quantidade do produto em estoque.
+* `Lote` (int): Número do lote do produto.
+* `Data de Recebimento` (string): Data de recebimento do produto no formato DD/MM/YYYY.
+* `Data de Fabricacao` (string): Data de fabricação do produto no formato DD/MM/YYYY.
+* `Data de Validade` (string): Data de validade do produto no formato DD/MM/YYYY.
+* `Categoria` (string): Categoria do produto.
+* `Localizacao` (string): Localização do produto no estoque.
+* `Fornecedor` (string): Fornecedor do produto.
+* `Unidade de Medida` (string): Unidade de medida do produto.
+* `Peso/Volume` (double): Peso ou volume do produto.
+* `Notas` (string): Notas adicionais sobre o produto.
+* `Imagem` (string): Caminho para a imagem do produto.
+
+ **Exemplo de Linha**
+ ```sh
+ Perecivel,Leite,12345,Leite integral,2.50,3.00,100,1,01/01/2023,01/01/2023,01/01/2024,Laticinios,Ala 1,Fornecedor X,Litro,1.0,"Nota sobre o produto","caminho/para/imagem.jpg"
+ ```
+
+### Arquivo de Usuários
+
+ O arquivo de usuários armazena informações sobre os usuários do sistema.
+
+ **Formato dos Atributos**
+* `Nome` (string): Nome do usuário.
+* `Senha` (string): Senha do usuário.
+* `Administrador` (bool): Indica se o usuário é administrador (true ou false).
+
+ **Exemplo de Linha**
+ ```sh
+ admin,admin123,true
+user,user123,false
+ ```
+
+### Arquivo de Movimentações
+O arquivo de movimentações armazena o histórico de ações realizadas no estoque, como adições e remoções de produtos.
+
+ **Formato dos Atributos**
+* `Acao` (string): Tipo de ação realizada (ex.: "Adicionar Produto").
+* `Descricao` (string): Descrição da ação (ex.: "Adicionado produto perecivel: Leite").
+* `Data` (string): Data da ação no formato DD/MM/YYYY.
+ 
+ **Exemplo de Linha**
+ ```sh
+ Adicionar Produto,Adicionado produto perecivel: Leite,01/01/2023
+ ```
+
